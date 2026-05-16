@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CorperLink — Your NYSC Year, Navigated</title>
+  <meta name="description" content="Find safe housing and verified PPAs across Nigeria. Built for NYSC corps members." />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Cabinet+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --green:        #0fa958;
+      --green-dark:   #0a7a3e;
+      --green-light:  #d4f5e2;
+      --night:        #0b0f0c;
+      --ink:          #141a16;
+      --smoke:        #f5f6f2;
+      --card:         #ffffff;
+      --muted:        #6b7570;
+      --border:       #e0e4df;
+      --warn:         #f09a2c;
+      --danger:       #d93f3f;
+
+      --f-display: 'Fraunces', Georgia, serif;
+      --f-body:    'Cabinet Grotesk', system-ui, sans-serif;
+
+      --r-sm: 6px; --r-md: 14px; --r-lg: 24px; --r-full: 9999px;
+      --shadow: 0 3px 16px rgba(0,0,0,0.09);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.16);
+    }
+
+    /* ─────────────────────────────────────────
+       RESET
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font: 400 1rem/1.7 var(--f-body); color: var(--ink); background: var(--smoke); -webkit-font-smoothing: antialiased; }
+    img  { max-width: 100%; height: auto; display: block; }
+    a    { color: inherit; text-decoration: none; }
+    ul   { list-style: none; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* ─────────────────────────────────────────
+       SCROLL ANIMATION BASE
+    ───────────────────────────────────────── */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.72s cubic-bezier(.22,1,.36,1), transform 0.72s cubic-bezier(.22,1,.36,1);
+    }
+    [data-reveal="left"]  { transform: translateX(-40px); }
+    [data-reveal="right"] { transform: translateX(40px); }
+    [data-reveal="scale"] { transform: scale(0.92); }
+    [data-reveal].visible { opacity: 1; transform: none; }
+
+    .delay-1 { transition-delay: 0.1s !important; }
+    .delay-2 { transition-delay: 0.2s !important; }
+    .delay-3 { transition-delay: 0.3s !important; }
+    .delay-4 { transition-delay: 0.4s !important; }
+    .delay-5 { transition-delay: 0.5s !important; }
+
+    /* ─────────────────────────────────────────
+       NAVBAR
+    ───────────────────────────────────────── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; padding: 0 clamp(16px, 4vw, 48px);
+      background: rgba(11,15,12,0.0);
+      backdrop-filter: blur(0px);
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+    }
+    .navbar.scrolled {
+      background: rgba(11,15,12,0.88);
+      backdrop-filter: blur(16px);
+      border-color: rgba(255,255,255,0.07);
+    }
+    .logo { font: 800 1.4rem var(--f-display); color: #fff; letter-spacing: -0.5px; }
+    .logo em { font-style: normal; color: var(--green); }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a { font: 500 0.9rem var(--f-body); color: rgba(255,255,255,0.65); transition: color 0.2s; letter-spacing: 0.2px; }
+    .nav-links a:hover, .nav-links a.active { color: #fff; }
+    .nav-actions { display: flex; gap: 10px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 20px; border-radius: var(--r-full); font: 600 0.88rem var(--f-body); transition: all 0.22s; border: none; cursor: pointer; text-decoration: none; }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-1px); box-shadow: 0 4px 18px rgba(15,169,88,0.38); }
+    .btn-ghost-light { background: transparent; border: 1.5px solid rgba(255,255,255,0.35); color: #fff; }
+    .btn-ghost-light:hover { border-color: #fff; background: rgba(255,255,255,0.08); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--border); color: var(--ink); }
+    .btn-outline:hover { border-color: var(--green); color: var(--green); }
+    .btn-sm { padding: 7px 16px; font-size: 0.82rem; }
+
+    .hamburger { display: none; background: none; font-size: 1.6rem; color: #fff; }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-actions { display: none; }
+      .hamburger { display: block; }
+    }
+
+  /* ─────────────────────────────────────────
+   HERO — full-bleed cinematic
+───────────────────────────────────────── */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(20px, 6vw, 80px) 72px;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* REAL NYSC BACKGROUND — cycling images */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.8s ease, transform 8s ease;
+  transform: scale(1.03);
+}
+
+/* Active slide */
+.hero-bg-slide.active {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+/* Background Images */
+.hero-bg-slide:nth-child(1) {
+  background-image: url('https://cdn.vanguardngr.com/wp-content/uploads/2024/07/nysc.jpg');
+}
+
+.hero-bg-slide:nth-child(2) {
+  background-image: url('https://cdn.pmnewsnigeria.com/2019/11/Pic-14.-Inauguration-of-2019-NYSC-Batch-C-Stream-1-Corps-members-in-Kubwa-Abuja.jpg');
+}
+
+.hero-bg-slide:nth-child(3) {
+  background-image: url('https://cdn.vanguardngr.com/wp-content/uploads/2024/11/NYSC-REG.webp');
+}
+
+.hero-bg-slide:nth-child(4) {
+  background-image: url('https://1.bp.blogspot.com/-05SZbXzCB44/XtpgxY-50DI/AAAAAAAAU8w/yLg-aJ3NF38QDRCpFjbZ-mEkV1KSUJtpQCLcBGAsYHQ/s1600/87487B05-6B8C-4D26-825D-4110ED118583.png');
+}
+
+/* STRONGER CINEMATIC DARK OVERLAY */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.58) 35%,
+      rgba(0, 0, 0, 0.72) 65%,
+      rgba(0, 0, 0, 0.92) 100%
+    ),
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.55) 0%,
+      rgba(0, 0, 0, 0.18) 45%,
+      rgba(0, 0, 0, 0.60) 100%
+    );
+
+  backdrop-filter: brightness(0.75);
+}
+
+/* Optional vignette effect */
+.hero-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    circle at center,
+    rgba(0,0,0,0.05) 20%,
+    rgba(0,0,0,0.45) 100%
+  );
+
+  mix-blend-mode: multiply;
+}
+
+/* Noise grain */
+.hero-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+
+  opacity: 0.45;
+}
+
+    .hero-content { position: relative; z-index: 3; max-width: 820px; }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(15,169,88,0.18); border: 1px solid rgba(15,169,88,0.4);
+      color: #6be89a; border-radius: var(--r-full);
+      padding: 5px 16px; font: 600 0.8rem var(--f-body);
+      letter-spacing: 0.6px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; animation: blink 1.8s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero h1 {
+      font: 900 clamp(3rem, 7.5vw, 6.4rem)/1.0 var(--f-display);
+      letter-spacing: -2px;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--green); }
+
+    .hero-sub {
+      font: 400 1.1rem/1.6 var(--f-body);
+      color: rgba(255,255,255,0.72);
+      max-width: 520px; margin-bottom: 36px;
+    }
+
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+
+    /* Search pill — simplified on hero */
+    .hero-search {
+      background: rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--r-full);
+      display: flex; align-items: center;
+      padding: 5px; gap: 0;
+      max-width: 640px;
+      overflow: hidden;
+    }
+    .hero-search select,
+    .hero-search input {
+      background: transparent; border: none; outline: none;
+      color: #fff; font: 500 0.9rem var(--f-body);
+      padding: 10px 16px; flex: 1; min-width: 0;
+    }
+    .hero-search select option { color: var(--ink); background: #fff; }
+    .hero-search input::placeholder { color: rgba(255,255,255,0.5); }
+    .hero-search .divider { width: 1px; height: 24px; background: rgba(255,255,255,0.2); flex-shrink: 0; }
+    .hero-search button {
+      background: var(--green); color: #fff;
+      border-radius: var(--r-full); padding: 11px 26px;
+      font: 700 0.9rem var(--f-body); flex-shrink: 0;
+      transition: background 0.2s;
+    }
+    .hero-search button:hover { background: var(--green-dark); }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 28px; right: 48px; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      color: rgba(255,255,255,0.4); font: 500 0.72rem var(--f-body); letter-spacing: 1px; text-transform: uppercase;
+    }
+    .scroll-hint .mouse {
+      width: 22px; height: 36px; border: 1.5px solid rgba(255,255,255,0.3); border-radius: 12px;
+      position: relative;
+    }
+    .scroll-hint .mouse::before {
+      content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 3px; height: 8px; background: rgba(255,255,255,0.5); border-radius: 2px;
+      animation: scrolldown 1.6s ease infinite;
+    }
+    @keyframes scrolldown { 0%{opacity:1;top:6px} 100%{opacity:0;top:20px} }
+
+    /* Image counter dots */
+    .hero-dots {
+      position: absolute; bottom: 36px; left: clamp(20px, 6vw, 80px); z-index: 3;
+      display: flex; gap: 8px;
+    }
+    .hero-dot {
+      width: 24px; height: 3px; border-radius: 2px;
+      background: rgba(255,255,255,0.3); transition: all 0.4s;
+      cursor: pointer;
+    }
+    .hero-dot.active { background: var(--green); width: 40px; }
+
+    /* ─────────────────────────────────────────
+       STATS STRIP
+    ───────────────────────────────────────── */
+    .stats-strip {
+      background: var(--night);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-item {
+      text-align: center; padding: 36px 20px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font: 800 2.6rem/1 var(--f-display); color: var(--green);
+      letter-spacing: -1px; margin-bottom: 6px;
+    }
+    .stat-label { font: 500 0.82rem var(--f-body); color: rgba(255,255,255,0.45); letter-spacing: 0.4px; }
+    @media (max-width: 640px) { .stats-strip { grid-template-columns: 1fr 1fr; } .stat-item { border-bottom: 1px solid rgba(255,255,255,0.07); } }
+
+    /* ─────────────────────────────────────────
+       SECTION BASICS
+    ───────────────────────────────────────── */
+    .section { padding: clamp(64px, 9vw, 112px) 0; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+
+    .eyebrow {
+      font: 700 0.74rem var(--f-body); letter-spacing: 2px;
+      text-transform: uppercase; color: var(--green);
+      margin-bottom: 12px;
+    }
+    h2 { font: 700 clamp(1.9rem, 3.5vw, 3rem)/1.1 var(--f-display); letter-spacing: -0.8px; }
+    h3 { font: 700 1.2rem/1.3 var(--f-display); letter-spacing: -0.3px; }
+
+    /* ─────────────────────────────────────────
+       HOW IT WORKS — editorial horizontal
+    ───────────────────────────────────────── */
+    .how-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 2px; margin-top: 56px;
+      background: var(--border); border-radius: var(--r-lg); overflow: hidden;
+    }
+    .how-step {
+      background: var(--card); padding: 48px 36px;
+      position: relative;
+    }
+    .how-step:hover { background: #fcfdfb; }
+    .step-num {
+      font: 900 5rem/1 var(--f-display); color: var(--green-light);
+      letter-spacing: -3px; margin-bottom: 24px; display: block;
+      transition: color 0.3s;
+    }
+    .how-step:hover .step-num { color: var(--green); }
+    .how-step h3 { margin-bottom: 10px; font-size: 1.15rem; }
+    .how-step p { font-size: 0.92rem; color: var(--muted); line-height: 1.65; }
+    .how-step .step-icon {
+      position: absolute; top: 36px; right: 36px;
+      font-size: 1.8rem; opacity: 0.4;
+    }
+    @media (max-width: 740px) { .how-grid { grid-template-columns: 1fr; } }
+
+    /* ─────────────────────────────────────────
+       FEATURED LISTINGS — asymmetric grid
+    ───────────────────────────────────────── */
+    .section-smoke { background: #f0f2ee; }
+
+    .listings-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+    .featured-grid .card:first-child { grid-row: span 1; }
+    @media (max-width: 960px) { .featured-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 600px) { .featured-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: box-shadow 0.28s, transform 0.28s;
+    }
+    .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+
+    .card-image {
+      position: relative; aspect-ratio: 4/3; overflow: hidden;
+    }
+    .featured-grid .card:first-child .card-image { aspect-ratio: 3/2.2; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .card:hover .card-image img { transform: scale(1.06); }
+
+    .badge-verified {
+      position: absolute; top: 14px; left: 14px;
+      background: rgba(15,169,88,0.9); color: #fff;
+      font: 700 0.72rem var(--f-body); letter-spacing: 0.5px;
+      padding: 4px 12px; border-radius: var(--r-full);
+      backdrop-filter: blur(4px);
+    }
+    .btn-save {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(255,255,255,0.9); border: none;
+      border-radius: 50%; width: 36px; height: 36px;
+      font-size: 1rem; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.2s; color: var(--muted);
+    }
+    .btn-save:hover { color: var(--danger); transform: scale(1.1); }
+
+    .card-body { padding: 20px 22px; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .listing-type { background: var(--green-light); color: var(--green-dark); padding: 2px 10px; border-radius: var(--r-full); font: 700 0.7rem var(--f-body); letter-spacing: 0.4px; }
+    .card-title { font: 700 1rem/1.3 var(--f-display); letter-spacing: -0.2px; margin-bottom: 8px; }
+    .card-title a:hover { color: var(--green-dark); }
+    .card-price { font: 800 1.18rem var(--f-display); color: var(--green-dark); letter-spacing: -0.4px; margin-bottom: 10px; }
+    .card-price span { font-size: 0.8rem; font-weight: 500; color: var(--muted); font-family: var(--f-body); }
+
+    .amenity-pills { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.76rem; color: var(--muted); margin-bottom: 14px; }
+    .amenity-pills span { background: var(--smoke); padding: 3px 10px; border-radius: var(--r-sm); border: 1px solid var(--border); }
+
+    .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 14px; }
+    .rating { font-size: 0.85rem; color: #f09a2c; }
+    .rating span { color: var(--muted); font-size: 0.75rem; }
+
+    /* ─────────────────────────────────────────
+       AI / TRUST SECTION — full-bleed dark photo
+    ───────────────────────────────────────── */
+    .ai-section {
+      position: relative; overflow: hidden;
+      background: var(--night);
+      padding: clamp(72px, 10vw, 120px) 0;
+    }
+    .ai-section-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://punchng.com/wp-content/uploads/2023/11/nysc-corps-members-2.jpg');
+      background-size: cover; background-position: center 30%;
+      opacity: 0.12;
+    }
+    .ai-section .container { position: relative; z-index: 1; }
+    .ai-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    @media (max-width: 820px) { .ai-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+    .ai-left .eyebrow { color: var(--green); }
+    .ai-left h2 { color: #fff; margin-bottom: 16px; }
+    .ai-left > p { color: rgba(255,255,255,0.58); font-size: 0.96rem; line-height: 1.7; margin-bottom: 32px; }
+
+    .feature-list { list-style: none; }
+    .feature-list li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.07);
+      font: 500 0.92rem/1.5 var(--f-body); color: rgba(255,255,255,0.75);
+    }
+    .feature-list li:last-child { border-bottom: none; }
+    .check-circle {
+      width: 24px; height: 24px; border-radius: 50%; background: rgba(15,169,88,0.2);
+      color: var(--green); font-size: 0.72rem; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+    }
+
+    .ai-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--r-lg); padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .ai-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .ai-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--green); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .ai-card-header h4 { font: 700 0.95rem var(--f-display); color: #fff; letter-spacing: -0.2px; }
+    .ai-card-header p { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    .ai-verdict {
+      background: rgba(15,169,88,0.12); border: 1px solid rgba(15,169,88,0.25);
+      border-radius: var(--r-md); padding: 12px 16px;
+      font: 700 0.82rem var(--f-body); color: #6be89a;
+      letter-spacing: 0.5px; margin-bottom: 14px;
+    }
+    .ai-summary-text { font-size: 0.86rem; color: rgba(255,255,255,0.6); line-height: 1.65; }
+    .ai-warn { color: var(--warn); }
+
+    .ai-bars { margin-top: 18px; }
+    .ai-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+    .ai-bar-label { flex: 0 0 90px; }
+    .ai-bar-track { flex: 1; height: 5px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; }
+    .ai-bar-fill { height: 100%; border-radius: 3px; background: var(--green); width: 0; transition: width 1s ease 0.3s; }
+
+    /* ─────────────────────────────────────────
+       TESTIMONIALS — staggered cards
+    ───────────────────────────────────────── */
+    .testimonials-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+      margin-top: 52px;
+    }
+    @media (max-width: 640px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    .tcard {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 32px;
+      position: relative; overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .tcard:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+    .tcard::before {
+      content: '\201C';
+      font: 900 8rem/0.8 var(--f-display); color: var(--green-light);
+      position: absolute; top: 16px; right: 24px;
+      pointer-events: none;
+    }
+    .tcard > p {
+      font: 400 1rem/1.72 var(--f-body); color: var(--ink); margin-bottom: 24px;
+      position: relative; z-index: 1;
+    }
+    .tcard-author { display: flex; align-items: center; gap: 14px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--green-light); color: var(--green-dark);
+      font: 700 0.95rem var(--f-display); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .author-name { font: 700 0.9rem var(--f-display); letter-spacing: -0.2px; }
+    .author-meta { font: 400 0.78rem var(--f-body); color: var(--muted); margin-top: 2px; }
+    .star-row { color: #f09a2c; font-size: 0.8rem; margin-top: 3px; }
+
+    /* ─────────────────────────────────────────
+       PHOTO STRIP — real corpers
+    ───────────────────────────────────────── */
+    .photo-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px;
+      height: 280px;
+    }
+    .photo-strip-item { overflow: hidden; position: relative; }
+    .photo-strip-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; filter: saturate(0.85); }
+    .photo-strip-item:hover img { transform: scale(1.08); filter: saturate(1); }
+    .photo-strip-item::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%);
+    }
+    @media (max-width: 600px) { .photo-strip { grid-template-columns: 1fr 1fr; height: 340px; } }
+
+    /* ─────────────────────────────────────────
+       CTA BANNER
+    ───────────────────────────────────────── */
+    .cta-section {
+      background: var(--green);
+      padding: clamp(64px, 8vw, 100px) 0;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: rgba(255,255,255,0.07); pointer-events: none;
+    }
+    .cta-section::after {
+      content: ''; position: absolute; bottom: -60px; left: -60px;
+      width: 280px; height: 280px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); pointer-events: none;
+    }
+    .cta-section h2 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 14px; }
+    .cta-section p  { color: rgba(255,255,255,0.8); max-width: 480px; margin: 0 auto 36px; font-size: 1rem; }
+    .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    .footer {
+      background: var(--night); color: rgba(255,255,255,0.5);
+      padding: 72px 0 28px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    .footer-brand .logo { color: #fff; margin-bottom: 14px; display: block; }
+    .footer-brand p { font-size: 0.88rem; line-height: 1.7; max-width: 300px; }
+    .footer-socials { display: flex; gap: 14px; margin-top: 20px; }
+    .footer-socials a {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem; transition: all 0.2s;
+    }
+    .footer-socials a:hover { border-color: var(--green); color: var(--green); }
+
+    .footer h4 { color: #fff; font: 700 0.85rem var(--f-body); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 10px; }
+    .footer-links a { font-size: 0.88rem; color: rgba(255,255,255,0.45); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--green); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 24px; text-align: center;
+      font-size: 0.8rem; color: rgba(255,255,255,0.28);
+    }
+    .footer-bottom a { color: var(--green); }
+
+    /* ─────────────────────────────────────────
+       TOAST
+    ───────────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; right: 24px;
+      padding: 14px 22px; border-radius: var(--r-md);
+      background: var(--ink); color: #fff;
+      font: 500 0.88rem var(--f-body);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px); opacity: 0;
+      transition: transform 0.3s cubic-bezier(.4,0,.2,1), opacity 0.3s;
+      z-index: 9999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: var(--green-dark); }
+    .toast.error { background: var(--danger); }
+
+    /* ─────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────── */
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 16px; }
+    .mt-6 { margin-top: 32px; }
+    .mt-8 { margin-top: 48px; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav class="navbar" id="navbar" aria-label="Main navigation">
+  <a href="index.html" class="logo" aria-label="CorperLink Home">Corper<em>Link</em></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="listings.html?type=housing">Find Housing</a></li>
+    <li><a href="listings.html?type=ppa">Find PPA</a></li>
+    <li><a href="community.html">Community</a></li>
+    <li><a href="community.html#alerts">Scam Alerts</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost-light btn-sm" onclick="showToast('Sign-in flow coming soon!','error')">Sign In</button>
+    <button class="btn btn-primary btn-sm" onclick="showToast('Posting listings — coming soon!','success')">Post a Listing</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" aria-labelledby="hero-heading">
+  <!-- Cycling background images -->
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-bg-slide active"></div>
+    <div class="hero-bg-slide"></div>
+    <div class="hero-bg-slide"></div>
+    <div class="hero-bg-slide"></div>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag" data-reveal>
+      <span></span>
+      🇳🇬 Built for NYSC Corps Members · All 36 States
+    </div>
+    <h1 id="hero-heading" data-reveal class="delay-1">
+      Find Safe Housing<br>&amp; <em>Verified</em> PPAs —<br>Anywhere You're Posted.
+    </h1>
+    <p class="hero-sub" data-reveal class="delay-2">
+      CorperLink connects you to trusted accommodation, real reviews from fellow corpers, and career-aligned PPAs — wherever NYSC sends you.
+    </p>
+
+    <!-- Search bar -->
+    <div class="hero-search" data-reveal class="delay-3" role="search">
+      <select id="typeSelect" aria-label="Search type">
+        <option value="housing">🏠 Housing</option>
+        <option value="ppa">🏢 PPA</option>
+      </select>
+      <div class="divider" aria-hidden="true"></div>
+      <select id="stateSelect" aria-label="State">
+        <option value="">State ▾</option>
+      </select>
+      <div class="divider" aria-hidden="true"></div>
+      <input type="number" id="budgetInput" placeholder="Max Budget ₦" min="0" aria-label="Max budget in Naira" />
+      <button type="button" onclick="handleSearch()" aria-label="Search">🔍 Search</button>
+    </div>
+
+    <div class="hero-actions mt-4" data-reveal class="delay-4">
+      <a href="listings.html?type=housing" class="btn btn-primary">Browse Lodges</a>
+      <a href="listings.html?type=ppa" class="btn btn-ghost-light">Check PPAs</a>
+    </div>
+  </div>
+
+  <!-- Image dots -->
+  <div class="hero-dots" id="heroDots" aria-hidden="true">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+    <div class="hero-dot" onclick="goToSlide(3)"></div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint" aria-hidden="true">
+    <div class="mouse"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══════════════ STATS ═══════════════ -->
+<section class="stats-strip" aria-label="Platform statistics">
+  <div class="stat-item" data-reveal>
+    <div class="stat-num" data-target="12400">0</div>
+    <div class="stat-label">Verified Listings</div>
+  </div>
+  <div class="stat-item" data-reveal class="delay-1">
+    <div class="stat-num" data-target="8900">0</div>
+    <div class="stat-label">Corps Members</div>
+  </div>
+  <div class="stat-item" data-reveal class="delay-2">
+    <div class="stat-num" data-target="36">0</div>
+    <div class="stat-label">States Covered</div>
+  </div>
+  <div class="stat-item" data-reveal class="delay-3">
+    <div class="stat-num" data-target="4" data-decimal>4.0</div>
+    <div class="stat-label">Avg. Rating ★</div>
+  </div>
+</section>
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<section class="section" aria-labelledby="how-heading">
+  <div class="container">
+    <p class="eyebrow text-center" data-reveal>How It Works</p>
+    <h2 class="text-center" id="how-heading" data-reveal class="delay-1">Three steps to your<br>service year.</h2>
+
+    <div class="how-grid">
+      <div class="how-step" data-reveal>
+        <span class="step-num">01</span>
+        <span class="step-icon">👤</span>
+        <h3>Create Your Profile</h3>
+        <p>Tell us your state, LGA, budget, and PPA preferences — takes 60 seconds. We'll handle the rest.</p>
+      </div>
+      <div class="how-step" data-reveal class="delay-1">
+        <span class="step-num">02</span>
+        <span class="step-icon">🔍</span>
+        <h3>Search &amp; Filter</h3>
+        <p>Browse verified housing and PPAs with honest reviews written by corps members who've been there.</p>
+      </div>
+      <div class="how-step" data-reveal class="delay-2">
+        <span class="step-num">03</span>
+        <span class="step-icon">✅</span>
+        <h3>Connect &amp; Move In</h3>
+        <p>Chat directly with landlords, verify listings with AI safety checks, and book with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PHOTO STRIP ═══════════════ -->
+<div class="photo-strip" aria-label="NYSC corps member photos" role="img">
+  <div class="photo-strip-item">
+    <img src="https://1.bp.blogspot.com/-05SZbXzCB44/XtpgxY-50DI/AAAAAAAAU8w/yLg-aJ3NF38QDRCpFjbZ-mEkV1KSUJtpQCLcBGAsYHQ/s1600/87487B05-6B8C-4D26-825D-4110ED118583.png" alt="NYSC corps members in uniform" loading="lazy">
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://cdn.vanguardngr.com/wp-content/uploads/2024/11/NYSC-REG.webp" alt="Corps members at orientation" loading="lazy">
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://cdn.pmnewsnigeria.com/2019/11/Pic-14.-Inauguration-of-2019-NYSC-Batch-C-Stream-1-Corps-members-in-Kubwa-Abuja.jpg" alt="Nigerian youth corpers" loading="lazy">
+  </div>
+  <div class="photo-strip-item">
+    <img src="https://cdn.vanguardngr.com/wp-content/uploads/2024/07/nysc.jpg" alt="NYSC parade formation" loading="lazy">
+  </div>
+</div>
+
+<!-- ═══════════════ FEATURED LISTINGS ═══════════════ -->
+<section class="section section-smoke" aria-labelledby="featured-heading">
+  <div class="container">
+    <div class="listings-header">
+      <div>
+        <p class="eyebrow" data-reveal>Curated for you</p>
+        <h2 id="featured-heading" data-reveal class="delay-1">Recently verified<br>near you.</h2>
+      </div>
+      <a href="listings.html?type=housing" class="btn btn-outline" data-reveal>View all listings →</a>
+    </div>
+
+    <div class="featured-grid">
+
+      <!-- Listing 1 — large -->
+      <div class="card" data-reveal="left">
+        <div class="card-image">
+          <img src="https://airealent.ng/wp-content/uploads/2024/10/WhatsApp-Image-2024-10-25-at-17.30.01-827x1024.jpeg" alt="Self-Contained Flat in Surulere Lagos" loading="lazy">
+          <span class="badge-verified">✓ Verified</span>
+          <button class="btn-save" aria-label="Save listing">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="listing-type">Housing</span>
+            <span>📍 Surulere, Lagos</span>
+          </div>
+          <h3 class="card-title"><a href="detail.html?id=1">Self-Contained Flat Near LASG Secretariat</a></h3>
+          <p class="card-price">₦85,000 <span>/year</span></p>
+          <div class="amenity-pills">
+            <span>💡 Electricity</span>
+            <span>🚿 Water</span>
+            <span>📶 WiFi</span>
+          </div>
+          <div class="card-footer">
+            <div class="rating">★★★★☆ <span>(24 reviews)</span></div>
+            <a href="detail.html?id=1" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 2 -->
+      <div class="card" data-reveal class="delay-1">
+        <div class="card-image">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2e/4a/b2/53/caption.jpg?w=1200&h=-1&s=1" alt="Shared Hostel Wuse Abuja" loading="lazy">
+          <span class="badge-verified">✓ Verified</span>
+          <button class="btn-save" aria-label="Save listing">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="listing-type">Housing</span>
+            <span>📍 Wuse, Abuja</span>
+          </div>
+          <h3 class="card-title"><a href="detail.html?id=2">Shared Hostel — Wuse 2</a></h3>
+          <p class="card-price">₦45,000 <span>/year</span></p>
+          <div class="amenity-pills">
+            <span>💡 Electricity</span>
+            <span>🚿 Water</span>
+            <span>🚗 Parking</span>
+          </div>
+          <div class="card-footer">
+            <div class="rating">★★★★☆ <span>(61 reviews)</span></div>
+            <a href="detail.html?id=2" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Listing 3 -->
+      <div class="card" data-reveal class="delay-2">
+        <div class="card-image">
+          <img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/775292249.jpg?k=ffd8b559528c82f114c9d048877592d8a505206fdda2135c43ce1846c6620fc0&o=" alt="Mini Flat Ibadan near UCH" loading="lazy">
+          <span class="badge-verified">✓ Verified</span>
+          <button class="btn-save" aria-label="Save listing">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="listing-type">Housing</span>
+            <span>📍 Ibadan North, Oyo</span>
+          </div>
+          <h3 class="card-title"><a href="detail.html?id=6">Mini Flat — Close to UCH</a></h3>
+          <p class="card-price">₦70,000 <span>/year</span></p>
+          <div class="amenity-pills">
+            <span>💡 Electricity</span>
+            <span>🚿 Water</span>
+            <span>📶 WiFi</span>
+          </div>
+          <div class="card-footer">
+            <div class="rating">★★★★☆ <span>(37 reviews)</span></div>
+            <a href="detail.html?id=6" class="btn btn-primary btn-sm">View</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ AI / TRUST ═══════════════ -->
+<section class="ai-section" aria-labelledby="ai-heading">
+  <div class="ai-section-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="ai-grid">
+
+      <div class="ai-left" data-reveal="left">
+        <p class="eyebrow">Powered by AI</p>
+        <h2 id="ai-heading">So you don't<br>get scammed.</h2>
+        <p>Our engine scans every listing for fraud patterns, reads between the lines of reviews, and surfaces the safest options — automatically.</p>
+        <ul class="feature-list">
+          <li><span class="check-circle">✓</span> <strong>AI Scam Detection</strong> — Flags suspicious listings before you even click</li>
+          <li><span class="check-circle">✓</span> <strong>Sentiment Analysis</strong> — Summarises reviews as Safe / Reliable / Avoid</li>
+          <li><span class="check-circle">✓</span> <strong>Smart Match</strong> — Personalised picks based on your state and budget</li>
+          <li><span class="check-circle">✓</span> <strong>Women's Safety Layer</strong> — Extra verification for female corpers</li>
+        </ul>
+      </div>
+
+      <div data-reveal="right">
+        <div class="ai-card">
+          <div class="ai-card-header">
+            <div class="ai-icon">🤖</div>
+            <div>
+              <h4>AI Safety Report</h4>
+              <p>Self-Contained Flat · Surulere, Lagos</p>
+            </div>
+          </div>
+          <div class="ai-verdict">✅ SAFE &amp; RECOMMENDED</div>
+          <p class="ai-summary-text">
+            Based on 24 corps member reviews. Common praise: <em>"reliable electricity"</em>, <em>"close to PPA"</em>, <em>"responsive landlord"</em>.<br><br>
+            <span class="ai-warn">⚠️ One concern:</span> "Water pressure drops in dry season."
+          </p>
+          <div class="ai-bars">
+            <div class="ai-bar-row">
+              <span class="ai-bar-label">Safety</span>
+              <div class="ai-bar-track"><div class="ai-bar-fill" data-width="92"></div></div>
+              <span>92%</span>
+            </div>
+            <div class="ai-bar-row">
+              <span class="ai-bar-label">Value</span>
+              <div class="ai-bar-track"><div class="ai-bar-fill" data-width="85"></div></div>
+              <span>85%</span>
+            </div>
+            <div class="ai-bar-row">
+              <span class="ai-bar-label">Reliability</span>
+              <div class="ai-bar-track"><div class="ai-bar-fill" data-width="88"></div></div>
+              <span>88%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ TESTIMONIALS ═══════════════ -->
+<section class="section" aria-labelledby="test-heading">
+  <div class="container">
+    <div class="text-center">
+      <p class="eyebrow" data-reveal>Real experiences</p>
+      <h2 id="test-heading" data-reveal class="delay-1">From corps members,<br>like you.</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="tcard" data-reveal class="delay-1">
+        <p>"I got posted to Borno and was terrified about finding housing. CorperLink helped me find a verified hostel within two hours of landing. The landlord's contact was real, and the place was exactly as described. Honestly a lifesaver."</p>
+        <div class="tcard-author">
+          <div class="author-avatar">AO</div>
+          <div>
+            <div class="author-name">Adaeze O.</div>
+            <div class="author-meta">LASU · Batch B 2024 · Borno State</div>
+            <div class="star-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tcard" data-reveal class="delay-2">
+        <p>"The AI summary flagged some serious red flags on my PPA listing that I would've completely missed. Saved me from what could have been a really bad situation. Every corper needs this before camp ends."</p>
+        <div class="tcard-author">
+          <div class="author-avatar">TA</div>
+          <div>
+            <div class="author-name">Tunde A.</div>
+            <div class="author-meta">OAU · Batch A 2025 · Osun State</div>
+            <div class="star-row">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CTA ═══════════════ -->
+<section class="cta-section" aria-label="Call to action">
+  <div class="container">
+    <h2 data-reveal>Ready to start your<br>service year right?</h2>
+    <p data-reveal class="delay-1">Create your free account and search 12,400+ verified listings across all 36 states — today.</p>
+    <div class="cta-actions" data-reveal class="delay-2">
+      <button class="btn" style="background:rgba(255,255,255,0.15);color:#fff;border:1.5px solid rgba(255,255,255,0.4)" onclick="showToast('Guest mode coming soon!','error')">Browse as Guest</button>
+      <button class="btn" style="background:#fff;color:var(--green-dark);font-weight:700" onclick="showToast('Sign-up coming soon!','error')">Get Started Free</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer" aria-label="Footer navigation">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">Corper<em style="font-style:normal;color:var(--green)">Link</em></a>
+        <p>Your NYSC year, navigated. Find safe housing, verified PPAs, and a community of corps members — wherever you're posted.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter / X">𝕏</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="listings.html?type=housing">Find Housing</a></li>
+          <li><a href="listings.html?type=ppa">Find PPA</a></li>
+          <li><a href="community.html#alerts">Scam Alerts</a></li>
+          <li><a href="community.html">Community Board</a></li>
+          <li><a href="community.html#guides">State Guides</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Women's Safety Guide</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 CorperLink &mdash; Built for corps members, by corps members. Made with ❤️ in Nigeria.
+      <br><a href="#">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+<script>
+  /* ── Nigerian States ── */
+  const states = ["Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno","Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT","Gombe","Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos","Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto","Taraba","Yobe","Zamfara"];
+  const sel = document.getElementById('stateSelect');
+  states.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+
+  /* ── Navbar scroll ── */
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  }, { passive: true });
+
+  /* ── Hamburger ── */
+  document.getElementById('hamburger').addEventListener('click', () => {
+    const links = document.getElementById('navLinks');
+    links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+  });
+
+  /* ── Hero background slideshow ── */
+  const slides = document.querySelectorAll('.hero-bg-slide');
+  const dots   = document.querySelectorAll('.hero-dot');
+  let current = 0, slideTimer;
+
+  function goToSlide(idx) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = idx;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    clearInterval(slideTimer);
+    slideTimer = setInterval(nextSlide, 5500);
+  }
+  function nextSlide() { goToSlide((current + 1) % slides.length); }
+  slideTimer = setInterval(nextSlide, 5500);
+
+  /* ── Scroll reveal ── */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* Trigger hero items immediately */
+  setTimeout(() => {
+    document.querySelectorAll('.hero [data-reveal]').forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), i * 120);
+    });
+  }, 200);
+
+  /* ── Counter animation ── */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const isDecimal = el.hasAttribute('data-decimal');
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(ease * target);
+      el.textContent = isDecimal ? (val + '.0') : val.toLocaleString();
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCounter(e.target);
+        counterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => counterObs.observe(el));
+
+  /* ── AI Bar fill on scroll ── */
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.ai-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.ai-card').forEach(el => barObs.observe(el));
+
+  /* ── Save button toggle ── */
+  document.querySelectorAll('.btn-save').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '♥' : '♡';
+      showToast(saved ? 'Listing saved!' : 'Listing removed.', saved ? 'success' : '');
+    });
+  });
+
+  /* ── Search ── */
+  function handleSearch() {
+    const type = document.getElementById('typeSelect').value;
+    const state = document.getElementById('stateSelect').value;
+    const budget = document.getElementById('budgetInput').value;
+    let url = `listings.html?type=${type}`;
+    if (state)  url += `&state=${encodeURIComponent(state)}`;
+    if (budget) url += `&budget=${budget}`;
+    window.location.href = url;
+  }
+
+  /* ── Toast ── */
+  let toastTimer;
+  function showToast(msg, type='') {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
+  }
+</script>
+</body>
+</html>

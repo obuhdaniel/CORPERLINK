@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Community & Scam Alerts — CorperLink</title>
+  <meta name="description" content="Stay informed with scam alerts, discussion boards, state guides, and emergency contacts." />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =========== NAVBAR =========== -->
+<nav class="navbar" aria-label="Main navigation">
+  <a href="index.html" class="logo" aria-label="CorperLink Home">Corper<span>Link</span></a>
+  <ul class="nav-links" aria-label="Primary">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html?type=housing">Find Housing</a></li>
+    <li><a href="listings.html?type=ppa">Find PPA</a></li>
+    <li><a href="community.html" class="active">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="showToast('Sign-in flow coming soon!','error')">Sign In</button>
+    <button class="btn btn-primary" onclick="showToast('Post a listing — coming soon!','success')">Post Listing</button>
+  </div>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- =========== HERO =========== -->
+<section class="hero" style="min-height:300px" aria-labelledby="community-heading">
+  <p class="hero-intro" aria-hidden="true">🏘 The CorperLink Community</p>
+  <h1 id="community-heading" style="font-size:clamp(1.8rem,3.5vw,2.8rem)">Stay Informed.<br>Stay <span class="accent">Safe.</span></h1>
+  <p>Scam alerts, discussion boards, state guides, and emergency contacts — all in one place.</p>
+</section>
+
+<!-- =========== COMMUNITY CONTENT =========== -->
+<div class="container" style="padding:var(--sp-6) 0">
+
+  <!-- Tab Navigation -->
+  <div class="community-tabs" role="tablist" aria-label="Community sections">
+    <button class="community-tab-btn active" data-tab="alerts" role="tab" aria-selected="true">⚠️ Scam Alerts</button>
+    <button class="community-tab-btn" data-tab="discussions" role="tab" aria-selected="false">💬 Discussion Boards</button>
+    <button class="community-tab-btn" data-tab="guides" role="tab" aria-selected="false">🗺 State Guides</button>
+    <button class="community-tab-btn" data-tab="emergency" role="tab" aria-selected="false">🆘 Emergency Contacts</button>
+  </div>
+
+  <!-- ════ TAB: SCAM ALERTS ════ -->
+  <div id="tab-alerts" class="community-content active" role="tabpanel">
+
+    <!-- Alert Banner -->
+    <div class="alert-card" role="alert" aria-live="polite">
+      <div class="alert-header">
+        <span class="alert-title">⚠️  3 New Scam Alerts in Lagos This Week</span>
+        <button class="btn btn-danger btn-sm" onclick="showToast('Redirecting to full list…','success')">See Alerts ↓</button>
+      </div>
+      <p style="font-size:0.92rem">Fake agents using "CorperLink" name and identity to collect deposits for listings that don't exist. Do not send money before viewing or verifying via this platform. Phone: +234 803 XXX XXXX — REPORTED.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div style="display:flex;gap:var(--sp-2);margin:var(--sp-4) 0;flex-wrap:wrap" role="group" aria-label="Filter scam alerts">
+      <button class="badge badge-ghost active" style="padding:6px 14px;cursor:pointer;background:var(--clr-green-muted);color:var(--clr-green-dark);border-color:var(--clr-green)">All States</button>
+      <button class="badge badge-ghost" style="padding:6px 14px;cursor:pointer">My State</button>
+      <button class="badge badge-ghost" style="padding:6px 14px;cursor:pointer">Most Reported</button>
+      <button class="badge badge-ghost" style="padding:6px 14px;cursor:pointer">Most Recent</button>
+    </div>
+
+    <!-- ── Alert Card 1 ── -->
+    <div class="alert-card" aria-label="Scam alert — Agent Tunde Yaba">
+      <div class="alert-header">
+        <span class="alert-title">⚠️ SCAM ALERT</span>
+        <span style="font-size:0.82rem;color:var(--clr-muted)">Reported 2 days ago · Lagos State</span>
+      </div>
+      <p style="margin-bottom:var(--sp-2)">"Agent Tunde" at Yaba is collecting <strong>₦50,000 deposits</strong> for housing listings that don't exist. Multiple corps members have confirmed he sent photos of properties that were either empty or under construction.</p>
+      <p style="font-size:0.9rem;color:var(--clr-muted)">📞 Phone: +234 803 XXX XXXX · Area: Yaba / Akoka corridor</p>
+      <div style="display:flex;gap:var(--sp-3);margin-top:var(--sp-3)">
+        <button class="btn btn-danger btn-sm" onclick="openModal('scam-modal')">I've been scammed by this person</button>
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Full report opened','success')">View Full Report</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--clr-muted);margin-top:var(--sp-3)">📊 Reported by <strong>14 corps members</strong></p>
+    </div>
+
+    <!-- ── Alert Card 2 ── -->
+    <div class="alert-card" aria-label="Scam alert — Fake PPA offer Kano">
+      <div class="alert-header">
+        <span class="alert-title">⚠️ SCAM ALERT</span>
+        <span style="font-size:0.82rem;color:var(--clr-muted)">Reported 5 days ago · Kano State</span>
+      </div>
+      <p style="margin-bottom:var(--sp-2)">A fake-letter scam circulating in Kano offers corps members PPAs at "Ministry of Works" for a ₦30,000 "processing fee." No such PPA program exists at the Ministry. Official offers will never require upfront payment.</p>
+      <div style="display:flex;gap:var(--sp-3);margin-top:var(--sp-3)">
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Full report opened','success')">View Full Report</button>
+        <button class="btn btn-ghost btn-sm" onclick="showToast(`Reported — thank you for keeping corps members safe!`,'success')">Report Similar</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--clr-muted);margin-top:var(--sp-3)">📊 Reported by <strong>7 corps members</strong></p>
+    </div>
+
+    <!-- ── Alert Card 3 ── -->
+    <div class="alert-card" aria-label="Scam alert — Phony listing Surulere">
+      <div class="alert-header">
+        <span class="alert-title">⚠️ CAUTION</span>
+        <span style="font-size:0.82rem;color:var(--clr-muted)">Reported 1 week ago · Surulere, Lagos</span>
+      </div>
+      <p style="margin-bottom:var(--sp-2)">A phony listing for "2-Bedroom Flat — ₦40,000/year" in Surulere. This is well below market prices and the contact number has been linked to 3 other fraudulent posts. <strong>If it seems too cheap to be true, it is.</strong></p>
+      <div style="display:flex;gap:var(--sp-3);margin-top:var(--sp-3)">
+        <button class="btn btn-ghost btn-sm" onclick="showToast('Full report opened','success')">View Full Report</button>
+      </div>
+      <p style="font-size:0.82rem;color:var(--clr-muted);margin-top:var(--sp-3)">📊 Reported by <strong>5 corps members</strong></p>
+    </div>
+
+    <!-- CTA to report -->
+    <div style="text-align:center;padding:var(--sp-6) 0">
+      <p style="font-size:0.95rem;color:var(--clr-muted);margin-bottom:var(--sp-3)">Got first-hand info on a scam?</p>
+      <button class="btn btn-danger" id="open-scam-report" aria-label="Report a scam">🧾 Report a Scam</button>
+    </div>
+
+  </div><!-- /tab-alerts -->
+
+  <!-- ════ TAB: DISCUSSIONS ════ -->
+  <div id="tab-discussions" class="community-content" role="tabpanel">
+    <div style="display:flex;justify-content:flex-end;margin-bottom:var(--sp-4)">
+      <button class="btn btn-primary" onclick="showToast('New thread composer coming soon!','success')">＋ Start New Discussion</button>
+    </div>
+
+    <div class="category-card" role="button" tabindex="0" aria-label="General Discussion">
+      <div class="category-left">
+        <span class="category-icon" aria-hidden="true">📣</span>
+        <div><div class="category-name">General Discussion</div><div style="font-size:0.82rem;color:var(--clr-muted)">Everything NYSC — camp, allawee, CDS, experiences</div></div>
+      </div>
+      <div class="post-count">142 posts</div>
+    </div>
+
+    <div class="category-card" role="button" tabindex="0" aria-label="Housing Tips">
+      <div class="category-left">
+        <span class="category-icon" aria-hidden="true">🏠</span>
+        <div><div class="category-name">Housing Tips</div><div style="font-size:0.82rem;color:var(--clr-muted)">Share finder tips, negotiation hacks, and safe neighborhoods</div></div>
+      </div>
+      <div class="post-count">89 posts</div>
+    </div>
+
+    <div class="category-card" role="button" tabindex="0" aria-label="PPA Reviews">
+      <div class="category-left">
+        <span class="category-icon" aria-hidden="true">💼</span>
+        <div><div class="category-name">PPA Reviews</div><div style="font-size:0.82rem;color:var(--clr-muted)">Rate and discuss your Place of Primary Assignment</div></div>
+      </div>
+      <div class="post-count">67 posts</div>
+    </div>
+
+    <div class="category-card" role="button" tabindex="0" aria-label="Help and Emergencies">
+      <div class="category-left">
+        <span class="category-icon" aria-hidden="true">🆘</span>
+        <div><div class="category-name">Help &amp; Emergencies</div><div style="font-size:0.82rem;color:var(--clr-muted)">Get assistance from fellow corps members in your area</div></div>
+      </div>
+      <div class="post-count">34 posts</div>
+    </div>
+
+    <div class="category-card" role="button" tabindex="0" aria-label="NYSC Life and Stories">
+      <div class="category-left">
+        <span class="category-icon" aria-hidden="true">🎉</span>
+        <div><div class="category-name">NYSC Life &amp; Stories</div><div style="font-size:0.82rem;color:var(--clr-muted)">Celebrations, memories, and everyday corps-community life</div></div>
+      </div>
+      <div class="post-count">201 posts</div>
+    </div>
+  </div><!-- /tab-discussions -->
+
+  <!-- ════ TAB: STATE GUIDES ════ -->
+  <div id="tab-guides" class="community-content" role="tabpanel">
+    <h3>State Guides</h3>
+    <p class="text-muted mb-5">Everything a corps member needs to know before arriving — or while settling in.</p>
+
+    <div class="state-grid">
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#1e40af;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Lagos State</h4>
+        <p class="state-stat">Cost of Living: <strong>High</strong></p>
+        <p class="state-stat">Safety Rating: ★★★★☆</p>
+        <p class="state-stat">Active Corpers: <strong>2,140</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#065f46;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Abuja FCT</h4>
+        <p class="state-stat">Cost of Living: <strong>High</strong></p>
+        <p class="state-stat">Safety Rating: ★★★★★</p>
+        <p class="state-stat">Active Corpers: <strong>1,820</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#374151;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Rivers State</h4>
+        <p class="state-stat">Cost of Living: <strong>Moderate</strong></p>
+        <p class="state-stat">Safety Rating: ★★★☆☆</p>
+        <p class="state-stat">Active Corpers: <strong>960</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#4338ca;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Kaduna State</h4>
+        <p class="state-stat">Cost of Living: <strong>Moderate</strong></p>
+        <p class="state-stat">Safety Rating: ★★★★☆</p>
+        <p class="state-stat">Active Corpers: <strong>1,100</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#065f46;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Enugu State</h4>
+        <p class="state-stat">Cost of Living: <strong>Low</strong></p>
+        <p class="state-stat">Safety Rating: ★★★★☆</p>
+        <p class="state-stat">Active Corpers: <strong>780</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#7c2d12;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Oyo State</h4>
+        <p class="state-stat">Cost of Living: <strong>Low–Moderate</strong></p>
+        <p class="state-stat">Safety Rating: ★★★★☆</p>
+        <p class="state-stat">Active Corpers: <strong>1,540</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#6d28d9;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Ogun State</h4>
+        <p class="state-stat">Cost of Living: <strong>Low</strong></p>
+        <p class="state-stat">Safety Rating: ★★★★☆</p>
+        <p class="state-stat">Active Corpers: <strong>1,960</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <div class="state-card" role="button" tabindex="0">
+        <div style="height:48px;background:#eab308;border-radius:var(--r-sm);margin-bottom:var(--sp-3)" aria-hidden="true"></div>
+        <h4>Borno State</h4>
+        <p class="state-stat">Cost of Living: <strong>Variable</strong></p>
+        <p class="state-stat">Safety Rating: ⚠  ★★★☆☆ (check advisories)</p>
+        <p class="state-stat">Active Corpers: <strong>420</strong></p>
+        <a href="#" class="btn btn-primary btn-sm mt-3">View Full Guide</a>
+      </div>
+      <!-- Further state cards omitted for brevity — same pattern -->
+    </div>
+  </div><!-- /tab-guides -->
+
+  <!-- ════ TAB: EMERGENCY CONTACTS ════ -->
+  <div id="tab-emergency" class="community-content" role="tabpanel">
+    <h3>Emergency Contacts — All States</h3>
+    <p class="text-muted mb-5">Save these numbers before you travel. <strong>Dial 112 from any network for general emergency.</strong></p>
+
+    <div class="table-wrap">
+      <table aria-label="Emergency contacts by state">
+        <thead>
+          <tr>
+            <th>State</th>
+            <th>NYSC Office</th>
+            <th>Emergency Line</th>
+            <th>Police</th>
+            <th>Nearest Hospital</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Lagos</td><td>01-234-5678</td><td>0800-CORPER</td><td>199</td><td>LUTH: 01-234-567</td></tr>
+          <tr><td>Abuja FCT</td><td>09-876-5432</td><td>0800-NYSCABUJA</td><td>199</td><td>NAUTH: 09-123-456</td></tr>
+          <tr><td>Rivers</td><td>084-312-7890</td><td>0800-NYSCRIVERS</td><td>199</td><td>UNIPORT-UPT: 084-234-123</td></tr>
+          <tr><td>Kano</td><td>064-293-849</td><td>0800-NYSCKANO</td><td>199</td><td>AKTH: 064-229-001</td></tr>
+          <tr><td>Kaduna</td><td>062-234-567</td><td>0800-NYSCKADUNA</td><td>199</td><td>AISH: 062-229-907</td></tr>
+          <tr><td>Oyo</td><td>02-234-5567</td><td>0800-NYSCOYO</td><td>199</td><td>UCH: 02-234-7701</td></tr>
+          <tr><td>Ogun</td><td>039-248-673</td><td>0800-NYSCOGUN</td><td>199</td><td>FMC: 039-249-471</td></tr>
+          <tr><td>Enugu</td><td>042-274-321</td><td>0800-NYSCENUGU</td><td>199</td><td>UNTH: 042-257-411</td></tr>
+          <tr><td>Benue</td><td>044-272-987</td><td>0800-NYSCBENUE</td><td>199</td><td>ABU Teaching Hos: 044-271-004</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:var(--sp-5);display:flex;gap:var(--sp-3);flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="showToast('Emergency contacts PDF downloaded!','success')">⬇ Download All Contacts (PDF)</button>
+      <button class="btn btn-ghost" onclick="showToast('SMS sent — save those numbers!','success')">📤 SMS Me My State's Numbers</button>
+    </div>
+  </div><!-- /tab-emergency -->
+
+</div><!-- /container -->
+
+<!-- =========== SCAM REPORT MODAL =========== -->
+<div class="modal-overlay" id="scam-modal" aria-modal="true" role="dialog" aria-labelledby="scam-heading">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <h3 id="scam-heading">🧾 Report a Scam</h3>
+      <button class="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <p class="text-muted" style="font-size:0.9rem;margin-bottom:var(--sp-4)">Our team reviews every report within 24 hours. Your identity will be kept confidential.</p>
+    <form id="scam-form">
+      <label for="scam-what">What happened? *</label>
+      <textarea id="scam-what" rows="4" placeholder="Describe the incident — what was promised, what actually happened..." required></textarea>
+
+      <div class="grid-2">
+        <div>
+          <label for="scam-name">Agent / Landlord Name *</label>
+          <input type="text" id="scam-name" placeholder="Full name or alias" required />
+        </div>
+        <div>
+          <label for="scam-phone">Phone Number *</label>
+          <input type="tel" id="scam-phone" placeholder="+234 803 XXX XXXX" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="scam-state">State *</label>
+          <select id="scam-state" required>
+            <option value="">Select state</option>
+            <option>Lagos</option><option>Abuja FCT</option><option>Rivers</option><option>Kano</option><option>Kaduna</option>
+            <option>Oyo</option><option>Ogun</option><option>Enugu</option><option>Benue</option><option>Katsina</option>
+          </select>
+        </div>
+        <div>
+          <label for="scam-lga">LGA</label>
+          <input type="text" id="scam-lga" placeholder="Local Government Area" />
+        </div>
+      </div>
+
+      <label for="scam-evidence">Upload Evidence (optional)</label>
+      <input type="file" id="scam-evidence" accept="image/*" style="padding:8px" />
+
+      <div style="display:flex;gap:var(--sp-3);margin-top:var(--sp-4)">
+        <button type="submit" class="btn btn-danger">Submit Report</button>
+        <button type="button" class="btn btn-ghost modal-close" aria-label="Cancel report" style="margin:0">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- =========== FOOTER =========== -->
+<footer class="footer" aria-label="Footer navigation">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="color:#fff">Corper<span style="color:var(--clr-green)">Link</span></a>
+        <p class="text-muted" style="font-size:0.9rem;margin-top:var(--sp-2)">Your NYSC year, navigated.</p>
+        <div style="display:flex;gap:var(--sp-3);margin-top:var(--sp-3)">&nbsp;</div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="listings.html?type=housing">Find Housing</a>
+        <a href="listings.html?type=ppa">Find PPA</a>
+        <a href="community.html#alerts">Scam Alerts</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 CorperLink · Built for corps members, by corps members.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

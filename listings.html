@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Listings — CorperLink</title>
+  <meta name="description" content="Browse verified housing and PPA listings across Nigeria." />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =========== NAVBAR =========== -->
+<nav class="navbar" aria-label="Main navigation">
+  <a href="index.html" class="logo" aria-label="CorperLink Home">Corper<span>Link</span></a>
+  <ul class="nav-links" aria-label="Primary">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html?type=housing" class="active">Find Housing</a></li>
+    <li><a href="listings.html?type=ppa">Find PPA</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="showToast('Sign-in flow coming soon!','error')">Sign In</button>
+    <button class="btn btn-primary" onclick="showToast('Post a listing — coming soon!','success')">Post Listing</button>
+  </div>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- =========== PAGE HEADER =========== -->
+<div class="page-header">
+  <div class="container">
+    <p class="breadcrumb">Home &gt; <span id="page-state">All States</span></p>
+    <h1 id="page-title">Find Housing</h1>
+  </div>
+</div>
+
+<!-- =========== MAIN LAYOUT =========== -->
+<div class="container">
+  <div class="listings-layout">
+
+    <!-- ── FILTER SIDEBAR ── -->
+    <aside class="filter-sidebar" aria-label="Listing filters">
+      <h3 style="margin-bottom:var(--sp-4)">Filters</h3>
+
+      <!-- Type -->
+      <details class="filter-group" open>
+        <summary>Type</summary>
+        <div class="field checkboxes">
+          <label><input type="radio" name="type-filter" value="housing" checked /> <span>🏠 Housing</span></label>
+          <label><input type="radio" name="type-filter" value="ppa" /> <span>💼 PPA</span></label>
+        </div>
+      </details>
+
+      <!-- State -->
+      <details class="filter-group">
+        <summary>State</summary>
+        <div class="field">
+          <select id="filter-state" aria-label="Filter by state">
+            <option value="">All States</option>
+          </select>
+        </div>
+      </details>
+
+      <!-- LGA -->
+      <details class="filter-group">
+        <summary>LGA</summary>
+        <div class="field">
+          <select id="filter-lga" aria-label="Filter by LGA">
+            <option value="">All LGAs</option>
+          </select>
+        </div>
+      </details>
+
+      <!-- Price -->
+      <details class="filter-group" open>
+        <summary>Price Range</summary>
+        <div class="field">
+          <label for="filter-price">Max: <span id="price-display">₦ Unlimited</span></label>
+          <input type="range" id="filter-price" min="10000" max="300000" step="5000" value="300000" />
+        </div>
+      </details>
+
+      <!-- Amenities -->
+      <details class="filter-group">
+        <summary>Amenities</summary>
+        <div class="field checkboxes">
+          <label><input type="checkbox" value="Electricity" /> 💡 Electricity</label>
+          <label><input type="checkbox" value="Water" /> 🚿 Water</label>
+          <label><input type="checkbox" value="WiFi" /> 📶 WiFi</label>
+          <label><input type="checkbox" value="Security" /> 🔒 Security</label>
+          <label><input type="checkbox" value="Parking" /> 🚗 Parking</label>
+          <label><input type="checkbox" value="CCTV" /> 👀 CCTV</label>
+        </div>
+      </details>
+
+      <!-- Verified Only -->
+      <details class="filter-group">
+        <summary>Trust</summary>
+        <div class="field">
+          <label style="display:flex;align-items:center;justify-content:space-between">
+            <span>Verified Only</span>
+            <input type="checkbox" id="filter-verified" style="width:auto;margin:0" />
+          </label>
+        </div>
+      </details>
+
+      <!-- Rating -->
+      <details class="filter-group">
+        <summary>Rating</summary>
+        <div class="field">
+          <label><input type="radio" name="rating-filter" value="4" checked /> ★★★★☆ &amp; Up</label>
+          <label><input type="radio" name="rating-filter" value="3" /> ★★★☆☆ &amp; Up</label>
+          <label><input type="radio" name="rating-filter" value="0" /> All Ratings</label>
+        </div>
+      </details>
+
+      <div style="display:flex;gap:var(--sp-2);margin-top:var(--sp-4)">
+        <button class="btn btn-primary btn-block" id="apply-filters">Apply Filters</button>
+        <button class="btn btn-ghost btn-sm" id="reset-filters" aria-label="Reset filters">↺</button>
+      </div>
+    </aside>
+
+    <!-- ── RESULTS ── -->
+    <main>
+      <div class="results-header">
+        <span class="results-count" id="results-count">Showing 6 listings</span>
+        <div style="display:flex;align-items:center;gap:var(--sp-3);flex-wrap:wrap">
+          <select aria-label="Sort listings" style="padding:6px 12px;font-size:0.85rem;border-radius:var(--r-md);border:1px solid var(--clr-border);background:var(--clr-card)">
+            <option>Most Recent</option>
+            <option>Price: Low to High</option>
+            <option>Price: High to Low</option>
+            <option>Highest Rated</option>
+          </select>
+          <div class="view-toggles" role="group" aria-label="View style">
+            <button id="view-grid" class="active" aria-label="Grid view" title="Grid view">⊞</button>
+            <button id="view-list" aria-label="List view" title="List view">☰</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="listings-grid" id="listings-grid"></div>
+
+      <!-- Pagination -->
+      <div class="pagination" id="pagination" role="navigation" aria-label="Page navigation"></div>
+    </main>
+  </div><!-- /listings-layout -->
+
+  <!-- ── MAP PANEL ── -->
+  <div id="map-panel">
+    <div id="map-canvas" role="img" aria-label="Map of listing locations"></div>
+  </div>
+</div>
+
+<!-- =========== MAP TOGGLE BUTTON =========== -->
+<button id="map-toggle-btn" class="map-toggle" aria-label="Toggle map">🗺 Show Map</button>
+
+<!-- =========== FOOTER =========== -->
+<footer class="footer" aria-label="Footer navigation">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="color:#fff">Corper<span style="color:var(--clr-green)">Link</span></a>
+        <p class="text-muted" style="font-size:0.9rem;margin-top:var(--sp-2)">Find safe housing, verified PPAs, and fellow corps members — everywhere.</p>
+        <div style="display:flex;gap:var(--sp-3);margin-top:var(--sp-3)">&nbsp;</div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="index.html">Home</a>
+        <a href="listings.html?type=housing">Find Housing</a>
+        <a href="listings.html?type=ppa">Find PPA</a>
+        <a href="community.html">Community</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 CorperLink · Built for corps members, by corps members.</div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Self-Contained Flat Near LASG Secretariat — CorperLink</title>
+  <meta name="description" content="Full listing details, reviews, and contact for Self-Contained Flat Near LASG Secretariat in Surulere, Lagos." />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =========== NAVBAR =========== -->
+<nav class="navbar" aria-label="Main navigation">
+  <a href="index.html" class="logo" aria-label="CorperLink Home">Corper<span>Link</span></a>
+  <ul class="nav-links" aria-label="Primary">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html?type=housing">Find Housing</a></li>
+    <li><a href="listings.html?type=ppa">Find PPA</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" onclick="showToast('Sign-in flow coming soon!','error')">Sign In</button>
+    <button class="btn btn-primary" onclick="showToast('Post a listing — coming soon!','success')">Post Listing</button>
+  </div>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- =========== BREADCRUMB + HEADER =========== -->
+<div class="container" style="padding-top:var(--sp-5)">
+  <p class="breadcrumb" aria-label="Breadcrumb">Home &gt; Lagos State &gt; Surulere &gt; Self-Contained Flat Near LASG Secretariat</p>
+
+  <div class="page-header" style="border:none;background:none;padding:0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:var(--sp-3)">
+      <div>
+        <h1 style="font-size:1.8rem;margin-bottom:4px" class="detail-title">Self-Contained Flat Near LASG Secretariat</h1>
+        <div style="display:flex;gap:var(--sp-3);font-size:0.9rem;color:var(--clr-muted);flex-wrap:wrap;align-items:center">
+          <span class="detail-location">📍 Surulere, Lagos State</span>
+          <span class="badge badge-verified">✓ Verified</span>
+          <span style="color:var(--clr-star)">★ 4.6</span>
+          <span>(24 reviews)</span>
+        </div>
+      </div>
+      <div style="display:flex;gap:var(--sp-3);align-items:center">
+        <button class="btn-save" aria-label="Save listing" style="font-size:1.4rem;position:relative">♡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =========== DETAIL CONTENT — TWO COLUMN =========== -->
+<div class="container">
+  <div class="detail-main">
+
+    <!-- ── PRICE ── -->
+    <div style="margin:var(--sp-4) 0">
+      <span style="font:800 2rem var(--font-display);color:var(--clr-green-dark)">₦85,000</span>
+      <span style="font-size:1rem;color:var(--clr-muted);margin-left:4px">/ year</span>
+      <p style="font-size:0.82rem;color:var(--clr-muted);margin-top:4px">
+        Posted by: <strong>Mr. Emeka Okafor (Landlord)</strong>
+        <span style="display:inline-flex;align-items:center;gap:4px;margin-left:12px">
+          <span style="width:28px;height:28px;border-radius:50%;background:var(--clr-green-muted);color:var(--clr-green-dark);font:700 0.7rem var(--font-display);display:inline-flex;align-items:center;justify-content:center">EO</span>
+          Verified since 2022
+        </span>
+      </p>
+    </div>
+
+    <!-- ── GALLERY ── -->
+    <div class="gallery" aria-label="Property photos">
+      <div class="gallery-main" id="gallery-main">
+        <img id="main-img" src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1200&q=80"
+             alt="Self-Contained Flat interior — main view" />
+      </div>
+      <div class="gallery-thumbs" role="list">
+        <div class="gallery-thumb active" role="listitem" tabindex="0" aria-label="Photo 1">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=320&q=80" alt="Photo 1" loading="lazy">
+        </div>
+        <div class="gallery-thumb" role="listitem" tabindex="0" aria-label="Photo 2">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=320&q=80" alt="Photo 2" loading="lazy">
+        </div>
+        <div class="gallery-thumb" role="listitem" tabindex="0" aria-label="Photo 3">
+          <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=320&q=80" alt="Photo 3" loading="lazy">
+        </div>
+        <div class="gallery-thumb" role="listitem" tabindex="0" aria-label="Photo 4">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=320&q=80" alt="Photo 4" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ABOUT ── -->
+    <div style="margin:var(--sp-5) 0">
+      <h2>About This Property</h2>
+      <p>
+        This self-contained flat in Surulere is the perfect home base for a corps member posted around
+        the Lagos Island or Mainland corridor. Located just a short walk from the LASG Secretariat
+        and surrounded by good transport links, this property offers genuine convenience without
+        the Lagos chaos.
+      </p>
+      <p>
+        The flat comes fully furnished with a bed frame, storage unit, and a small study table — ideal
+        for NYSC corps members who need a quiet space after long CDS days. Electricity is backed up
+        with a generator shared among three units, and water is 24/7 through the borehole system on site.
+      </p>
+      <p>
+        The landlord, Mr. Emeka Okafor, is a long-term resident of Surulere and is widely regarded as
+        one of the most responsive hosts on the platform. Corps members staying here consistently
+        report zero issues with rent increases or unexpected visits.
+      </p>
+    </div>
+
+    <!-- ── AMENITIES GRID ── -->
+    <div>
+      <h2>Amenities</h2>
+      <div class="amenity-grid">
+        <div class="amenity-item">💡 24hr<br>Electricity</div>
+        <div class="amenity-item">🚿 Running<br>Water</div>
+        <div class="amenity-item">📶 Fast<br>WiFi</div>
+        <div class="amenity-item">🔒 Secure<br>Compound</div>
+        <div class="amenity-item">🚗 Parking<br>Space</div>
+        <div class="amenity-item">🌊<br>Borehole</div>
+        <div class="amenity-item">🏠 Self-<br>Contained</div>
+        <div class="amenity-item">👀<br>CCTV</div>
+      </div>
+    </div>
+
+    <!-- ── LOCATION MAP ── -->
+    <div>
+      <h2>Location</h2>
+      <p class="text-muted mb-3">~1.2 km from LASG Secretariat, Alausa — Ikeja Bus Stop 4 min walk.</p>
+      <div id="detail-map" style="height:300px;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--clr-border)" role="img" aria-label="Map of this listing's location"></div>
+    </div>
+
+    <!-- ── SCORE BARS ── -->
+    <div class="score-bars" style="margin:var(--sp-5) 0">
+      <h2>Safety &amp; Community Score</h2>
+      <div class="score-row">
+        <span class="score-label">Safety Rating</span>
+        <div class="score-bar-wrap"><div class="score-fill" style="width:82%"></div></div>
+        <span class="score-val">82%</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Landlord Response</span>
+        <div class="score-bar-wrap"><div class="score-fill" style="width:96%"></div></div>
+        <span class="score-val">96%</span>
+      </div>
+      <div class="score-row">
+        <span class="score-label">Corps Member Approval</span>
+        <div class="score-bar-wrap"><div class="score-fill" style="width:74%"></div></div>
+        <span class="score-val">74%</span>
+      </div>
+    </div>
+
+    <!-- ── REVIEWS SECTION ── -->
+    <section class="reviews-section" aria-labelledby="reviews-heading">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4)">
+        <h2 id="reviews-heading">What Corps Members Say</h2>
+        <button class="btn btn-primary btn-sm" id="open-review-modal" aria-label="Write a review">✍ Write a Review</button>
+      </div>
+
+      <div style="display:flex;gap:var(--sp-2);margin-bottom:var(--sp-4);flex-wrap:wrap" role="group" aria-label="Filter reviews by rating" id="review-filters">
+        <button class="badge badge-ghost review-filter active" data-stars="all" style="cursor:pointer">All</button>
+        <button class="badge badge-ghost review-filter" data-stars="5" style="cursor:pointer">★★★★★</button>
+        <button class="badge badge-ghost review-filter" data-stars="4" style="cursor:pointer">★★★★☆</button>
+        <button class="badge badge-ghost review-filter" data-stars="3" style="cursor:pointer">★★★☆☆</button>
+        <button class="badge badge-ghost review-filter" data-stars="2" style="cursor:pointer">★★☆☆☆</button>
+      </div>
+
+      <div class="review-card" data-rating="5">
+        <div style="display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2)">
+          <div class="author-circle" aria-hidden="true">CA</div>
+          <div>
+            <strong>Chioma A.</strong> <span class="text-muted" style="font-size:0.82rem">(Batch B 2024)</span>
+          </div>
+        </div>
+        <p>"Stayed here for 8 months during my service year. Electricity was great — never experienced more than 10 minutes of outage in a day. The landlord, Mr. Emeka, was incredibly responsive whenever I needed anything. Would stay again."</p>
+        <div class="review-meta">
+          ★★★★★ · 2 months ago · <button class="btn btn-ghost btn-sm" onclick="showToast('Marked as helpful — 12 people found this review useful','success')">👍 Helpful (12)</button> · <button style="background:none;border:none;color:var(--clr-danger);cursor:pointer;font-size:0.82rem" onclick="showToast('Report submitted — thank you!','success')">Report</button>
+        </div>
+      </div>
+
+      <div class="review-card" data-rating="5">
+        <div style="display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2)">
+          <div class="author-circle" aria-hidden="true">NO</div>
+          <div>
+            <strong>Nnamdi O.</strong> <span class="text-muted" style="font-size:0.82rem">(Batch A 2023)</span>
+          </div>
+        </div>
+        <p>"Solid flat. Location is prime — close to everything you need. Water was consistent and WiFi was faster than I expected. The compound security gave me peace of mind as a single female corper. Highly recommend."</p>
+        <div class="review-meta">
+          ★★★★★ · 5 months ago · <button class="btn btn-ghost btn-sm" onclick="showToast('Marked as helpful — 8 people found this review useful','success')">👍 Helpful (8)</button> · <button style="background:none;border:none;color:var(--clr-danger);cursor:pointer;font-size:0.82rem" onclick="showToast('Report submitted — thank you!','success')">Report</button>
+        </div>
+      </div>
+
+      <div class="review-card" data-rating="4">
+        <div style="display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-2)">
+          <div class="author-circle" aria-hidden="true">FE</div>
+          <div>
+            <strong>Fatima E.</strong> <span class="text-muted" style="font-size:0.82rem">(Batch B 2024)</span>
+          </div>
+        </div>
+        <p>"Good flat overall. Only issue was water pressure during the dry season — had to fetch from the external tap occasionally. For the price and location, still a great deal. Landlord replaced the water tank promptly."</p>
+        <div class="review-meta">
+          ★★★★☆ · 3 months ago · <button class="btn btn-ghost btn-sm" onclick="showToast('Marked as helpful — 5 people found this review useful','success')">👍 Helpful (5)</button> · <button style="background:none;border:none;color:var(--clr-danger);cursor:pointer;font-size:0.82rem" onclick="showToast('Report submitted — thank you!','success')">Report</button>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /detail-main -->
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="detail-sidebar">
+
+    <!-- Contact Card -->
+    <div class="card" style="padding:var(--sp-5);margin-bottom:var(--sp-4)">
+      <div style="display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-4)">
+        <div class="author-circle" style="width:52px;height:52px;font-size:1.2rem">EO</div>
+        <div>
+          <strong>Mr. Emeka Okafor</strong>
+          <p style="font-size:0.82rem;color:var(--clr-muted);margin-bottom:2px">Verified Landlord since 2022</p>
+          <span style="color:var(--clr-star);font-size:0.9rem">⭐ 4.8 host rating</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:var(--sp-3)">
+        <button class="btn btn-ghost" onclick="showToast('Calling +234 803 123 4567…','success')">📞  Call Landlord</button>
+        <button class="btn btn-primary" onclick="showToast('Message thread opened!','success')">💬  Send Message</button>
+        <button class="btn btn-ghost" onclick="showToast('Viewing request sent to landlord','success')">📋  Request Viewing</button>
+      </div>
+    </div>
+
+    <!-- AI Summary -->
+    <div class="ai-box">
+      <p class="ai-label">🤖 AI Summary</p>
+      <p style="font-size:0.88rem;color:var(--clr-ink);line-height:1.6">
+        Based on <strong>24 reviews</strong>, corps members describe this property as 
+        <strong style="color:var(--clr-green)">SAFE and RECOMMENDED</strong>.
+        Common praises: "reliable electricity", "close to PPA", "landlord is responsive".
+        One concern flagged: "water pressure low in dry season."
+      </p>
+    </div>
+
+    <!-- Save + Share -->
+    <div style="display:flex;gap:var(--sp-3);margin:var(--sp-4) 0">
+      <button class="btn btn-ghost" onclick="showToast('Saved to dashboard','success')">♡  Save Listing</button>
+      <button class="btn btn-ghost" onclick="showToast('Share link copied!','success')">⎋  Share</button>
+    </div>
+
+    <!-- Report -->
+    <button style="background:none;border:none;color:var(--clr-danger);font-size:0.85rem;cursor:pointer" onclick="showToast(`Fill out the report form in Community → Scam Alerts`,'error')">
+      ⚑ Report suspicious listing
+    </button>
+
+  </aside>
+</div>
+
+<!-- =========== SIMILAR LISTINGS =========== -->
+<div class="section section-light" style="background:var(--clr-smoke)">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">You might also like</p>
+      <h2>Similar Listings in Lagos</h2>
+      <div class="green-divider"></div>
+    </div>
+    <div class="listings-grid" style="grid-template-columns:repeat(3,1fr)">
+
+      <div class="card listing-card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=400&q=80" alt="Mini flat in Yaba, Lagos" loading="lazy">
+          <span class="badge badge-verified">✓ Verified</span>
+          <button class="btn-save" aria-label="Save listing">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="listing-type">Housing</span>
+            <span class="listing-location">📍 Yaba, Lagos</span>
+          </div>
+          <h3 class="card-title"><a href="detail.html">2-Bedroom Flat — Yaba, near YabaTech</a></h3>
+          <p class="card-price">₦75,000 <span>/year</span></p>
+          <div class="amenity-pills"><span>💡 Electricity</span><span>📶 WiFi</span></div>
+          <div class="card-footer">
+            <div class="rating">★★★★☆ <span>(18 reviews)</span></div>
+            <a href="detail.html" class="btn btn-primary btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card listing-card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=400&q=80" alt="Hostel in Ikeja, Lagos" loading="lazy">
+          <span class="badge badge-verified">✓ Verified</span>
+          <button class="btn-save" aria-label="Save listing">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="listing-type">Housing</span>
+            <span class="listing-location">📍 Ikeja, Lagos</span>
+          </div>
+          <h3 class="card-title"><a href="detail.html">Corpers Hostel — 2 mins from NNPC</a></h3>
+          <p class="card-price">₦55,000 <span>/year</span></p>
+          <div class="amenity-pills"><span>💡 Electricity</span><span>🚿 Water</span></div>
+          <div class="card-footer">
+            <div class="rating">★★★☆☆ <span>(31 reviews)</span></div>
+            <a href="detail.html" class="btn btn-primary btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card listing-card">
+        <div class="card-image">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=80" alt="Mini flat in Lekki, Lagos" loading="lazy">
+          <span class="badge badge-new">New</span>
+          <button class="btn-save" aria-label="Save listing">♡</button>
+        </div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="listing-type">Housing</span>
+            <span class="listing-location">📍 Lekki Phase 1, Lagos</span>
+          </div>
+          <h3 class="card-title"><a href="detail.html">Mini Flat with Balcony — Lekki Phase 1</a></h3>
+          <p class="card-price">₦120,000 <span>/year</span></p>
+          <div class="amenity-pills"><span>💡 Electricity</span><span>🚿 Water</span><span>🚗 Parking</span></div>
+          <div class="card-footer">
+            <div class="rating">★★★★☆ <span>(9 reviews)</span></div>
+            <a href="detail.html" class="btn btn-primary btn-sm">View Details</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- =========== REVIEW MODAL =========== -->
+<div class="modal-overlay" id="review-modal" aria-modal="true" role="dialog" aria-labelledby="review-modal-heading">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <h3 id="review-modal-heading">Write a Review</h3>
+      <button class="modal-close" aria-label="Close modal">✕</button>
+    </div>
+    <form id="review-form">
+      <label for="review-stars">Rating</label>
+      <select id="review-stars">
+        <option value="5">★★★★★ — Excellent</option>
+        <option value="4">★★★★☆ — Very Good</option>
+        <option value="3">★★★☆☆ — Good</option>
+        <option value="2">★★☆☆☆ — Poor</option>
+        <option value="1">★☆☆☆☆ — Terrible</option>
+      </select>
+
+      <label for="review-body">Your Review</label>
+      <textarea id="review-body" rows="5" placeholder="Share your experience — was the listing accurate? How was the landlord? Would you recommend it?" required></textarea>
+
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-bottom:var(--sp-4)">
+        <input type="checkbox" id="review-verified" style="width:auto;margin:0" />
+        I stayed here as a corps member
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
+    </form>
+  </div>
+</div>
+
+<!-- =========== FOOTER =========== -->
+<footer class="footer" aria-label="Footer navigation">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="color:#fff">Corper<span style="color:var(--clr-green)">Link</span></a>
+        <p class="text-muted" style="font-size:0.9rem;margin-top:var(--sp-2)">Your NYSC year, navigated.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="listings.html?type=housing">Find Housing</a>
+        <a href="listings.html?type=ppa">Find PPA</a>
+        <a href="community.html">Community</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 CorperLink · Built for corps members, by corps members.</div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+<script>
+  // Init detail-page map
+  document.addEventListener('DOMContentLoaded', function () {
+    var mapEl = document.getElementById('detail-map');
+    if (!mapEl || typeof L === 'undefined') return;
+    var m = L.map('detail-map').setView([6.5244, 3.3792], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap', maxZoom: 18
+    }).addTo(m);
+    L.marker([6.5244, 3.3792]).addTo(m)
+      .bindPopup('<strong>Self-Contained Flat Near LASG Secretariat</strong><br>Surulere, Lagos')
+      .openPopup();
+  });
+</script>
+</body>
+</html>

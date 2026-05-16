@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — CorperLink</title>
+  <meta name="description" content="Manage your saved listings, messages, and reviews on your CorperLink dashboard." />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- =========== NAVBAR =========== -->
+<nav class="navbar" aria-label="Main navigation">
+  <a href="index.html" class="logo" aria-label="CorperLink Home">Corper<span>Link</span></a>
+  <ul class="nav-links" aria-label="Primary">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="listings.html?type=housing">Find Housing</a></li>
+    <li><a href="listings.html?type=ppa">Find PPA</a></li>
+    <li><a href="community.html">Community</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn btn-ghost" aria-label="Notifications">🔔 <span class="badge-dot">5</span></button>
+    <button class="btn btn-primary" onclick="showToast('Post a listing — coming soon!','success')">Post Listing</button>
+  </div>
+  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">☰</button>
+</nav>
+
+<!-- =========== DASHBOARD LAYOUT =========== -->
+<div class="container" style="padding:var(--sp-5) 0">
+
+  <div class="dashboard-layout">
+
+    <!-- ── SIDEBAR ── -->
+    <aside class="dash-sidebar" aria-label="Dashboard navigation">
+
+      <!-- User header -->
+      <div class="dash-user">
+        <div class="user-avatar" aria-hidden="true">CO</div>
+        <div class="user-name">Chioma O.</div>
+        <div class="user-batch">UNILAG · Batch B 2024</div>
+        <div class="user-batch">Lagos State · Surulere</div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Dashboard sections">
+        <a href="#" class="active" data-tab="tab-overview" aria-current="page">📊  Overview</a>
+        <a href="#" data-tab="tab-saved">🏠  Saved Listings</a>
+        <a href="#" data-tab="tab-saved-ppa">💼  Saved PPAs</a>
+        <a href="#" data-tab="tab-reviews">📝  My Reviews</a>
+        <a href="#" data-tab="tab-messages">💬  Messages  <span class="badge-dot" aria-label="3 unread messages">3</span></a>
+        <a href="#" data-tab="tab-notifications">🔔  Notifications  <span class="badge-dot" aria-label="5 new notifications">5</span></a>
+        <a href="#" data-tab="tab-settings">⚙️  Settings</a>
+        <a href="#" onclick="showToast('Signed out — goodbye, chinua!','error')" role="button">🚪  Sign Out</a>
+      </nav>
+    </aside>
+
+    <!-- ── TAB CONTENT ── -->
+
+    <!-- OVERVIEW -->
+    <div id="tab-overview" class="dash-tab active">
+      <h2 style="margin-bottom:var(--sp-2)">Welcome back, Chioma! 🇳🇬</h2>
+      <p class="text-muted mb-5">Here's a quick summary of your activity.</p>
+
+      <!-- Quick Stats -->
+      <div class="grid-4 mb-6">
+        <div class="card" style="padding:var(--sp-4);text-align:center">
+          <div style="font-size:1.8rem;margin-bottom:4px">🏠</div>
+          <strong style="font-size:1.5rem;display:block;color:var(--clr-green-dark)">7</strong>
+          <span style="font-size:0.85rem;color:var(--clr-muted)">Saved Listings</span>
+        </div>
+        <div class="card" style="padding:var(--sp-4);text-align:center">
+          <div style="font-size:1.8rem;margin-bottom:4px">💼</div>
+          <strong style="font-size:1.5rem;display:block;color:var(--clr-green-dark)">3</strong>
+          <span style="font-size:0.85rem;color:var(--clr-muted)">Saved PPAs</span>
+        </div>
+        <div class="card" style="padding:var(--sp-4);text-align:center">
+          <div style="font-size:1.8rem;margin-bottom:4px">📝</div>
+          <strong style="font-size:1.5rem;display:block;color:var(--clr-green-dark)">2</strong>
+          <span style="font-size:0.85rem;color:var(--clr-muted)">Reviews Written</span>
+        </div>
+        <div class="card" style="padding:var(--sp-4);text-align:center">
+          <div style="font-size:1.8rem;margin-bottom:4px">✉️</div>
+          <strong style="font-size:1.5rem;display:block;color:var(--clr-danger)">3</strong>
+          <span style="font-size:0.85rem;color:var(--clr-muted)">Unread Messages</span>
+        </div>
+      </div>
+
+      <!-- Recommended For You -->
+      <h3 style="margin-bottom:var(--sp-4)">Recommended For You</h3>
+      <div class="grid-2 mb-6">
+
+        <div class="card listing-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400&q=80" alt="Mini flat in Ibadan" loading="lazy">
+            <span class="badge badge-new">New</span>
+            <button class="btn-save" aria-label="Save listing">♡</button>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="listing-type">Housing</span>
+              <span class="listing-location">📍 Ibadan</span>
+            </div>
+            <h3 class="card-title"><a href="detail.html?id=6">Mini Flat — Close to UCH</a></h3>
+            <p class="card-price">₦70,000 <span>/year</span></p>
+            <div class="amenity-pills"><span>💡 Electricity</span><span>📶 WiFi</span></div>
+            <div class="card-footer">
+              <div class="rating">★★★★☆ <span>(37 reviews)</span></div>
+              <a href="detail.html?id=6" class="btn btn-primary btn-sm">View</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card listing-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=80" alt="IT Support intern position" loading="lazy">
+            <span class="badge badge-verified">✓ Verified</span>
+            <button class="btn-save" aria-label="Save listing">♡</button>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span class="listing-type">PPA</span>
+              <span class="listing-location">📍 Kano Municipal</span>
+            </div>
+            <h3 class="card-title"><a href="detail.html?id=3">IT Support Intern — Access Bank</a></h3>
+            <p class="card-price" style="font-size:1rem;color:var(--clr-muted)">Banking / Finance</p>
+            <div class="amenity-pills"><span>IT Support</span><span>MS Office</span><span>Remote</span></div>
+            <div class="card-footer">
+              <div class="rating">★★★★★ <span>(18 reviews)</span></div>
+              <a href="detail.html?id=3" class="btn btn-primary btn-sm">View</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Recent Activity -->
+      <h3 style="margin-bottom:var(--sp-4)">Recent Activity</h3>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:var(--sp-3)">
+        <li style="display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md);font-size:0.9rem">
+          ✅ You saved "2-Bedroom Flat, Yaba Lagos" — <span style="color:var(--clr-muted);font-size:0.82rem">2 days ago</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md);font-size:0.9rem">
+          📝 Your review for "LUTH PPA" was approved — <span style="color:var(--clr-muted);font-size:0.82rem">5 days ago</span>
+        </li>
+        <li style="display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md);font-size:0.9rem">
+          🔔 New scam alert in your area — <span style="color:var(--clr-muted);font-size:0.82rem">1 week ago</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SAVED LISTINGS -->
+    <div id="tab-saved" class="dash-tab">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--sp-4);flex-wrap:wrap;gap:var(--sp-3)">
+        <h2>Saved Listings <span class="badge badge-ghost">7</span></h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('compare-modal')" aria-label="Compare listings">⚖ Compare</button>
+      </div>
+
+      <div id="saved-listings-grid" class="grid-3"></div>
+    </div>
+
+    <!-- SAVED PPAS -->
+    <div id="tab-saved-ppa" class="dash-tab">
+      <h2 style="margin-bottom:var(--sp-4)">Saved PPAs</h2>
+      <div class="grid-2">
+        <div class="card listing-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=400&q=80" alt="Teaching at primary school" loading="lazy">
+            <span class="badge badge-verified">✓ Verified</span>
+            <button class="btn-save saved" aria-label="Remove from saved" style="position:relative;top:auto;right:auto;margin:8px;color:var(--clr-danger)">♥</button>
+          </div>
+          <div class="card-body">
+            <span class="listing-type">PPA</span><span class="listing-location" style="margin-left:8px">📍 Kaduna North</span>
+            <h3 class="card-title">Primary School Teacher — Kaduna State</h3>
+            <p class="card-price" style="font-size:1rem;color:var(--clr-muted)">Education</p>
+            <div class="card-footer"><div class="rating">★★★★☆ <span>(29 reviews)</span></div></div>
+          </div>
+        </div>
+        <div class="card listing-card">
+          <div class="card-image">
+            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=80" alt="IT Support intern" loading="lazy">
+            <span class="badge badge-verified">✓ Verified</span>
+            <button class="btn-save saved" aria-label="Remove from saved" style="position:relative;top:auto;right:auto;margin:8px;color:var(--clr-danger)">♥</button>
+          </div>
+          <div class="card-body">
+            <span class="listing-type">PPA</span><span class="listing-location" style="margin-left:8px">📍 Kano Municipal</span>
+            <h3 class="card-title">IT Support Intern — Access Bank</h3>
+            <p class="card-price" style="font-size:1rem;color:var(--clr-muted)">Banking / Finance</p>
+            <div class="card-footer"><div class="rating">★★★★★ <span>(18 reviews)</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MY REVIEWS -->
+    <div id="tab-reviews" class="dash-tab">
+      <h2 style="margin-bottom:var(--sp-4)">My Reviews</h2>
+      <div class="review-card" style="max-width:700px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <strong>Chioma A. <span style="font-weight:400;font-size:0.85rem;color:var(--clr-muted)">(Batch B 2024)</span></strong>
+          <span class="badge badge-verified">Approved</span>
+        </div>
+        <h3 style="font-size:0.95rem;margin:4px 0">Review for: Self-Contained Flat Near LASG Secretariat</h3>
+        <p>"Stayed here for 8 months. Electricity was great, landlord responsive, location perfect. Would recommend to any corps member posted to Surulere."</p>
+        <p class="review-meta">★★★★★ · Posted 2 months ago · Received 12 helpful votes</p>
+      </div>
+    </div>
+
+    <!-- MESSAGES -->
+    <div id="tab-messages" class="dash-tab">
+      <h2 style="margin-bottom:var(--sp-4)">Messages</h2>
+      <div class="msgs-layout card" style="overflow:hidden;border:1px solid var(--clr-border)">
+        <div class="msg-left">
+          <div class="conversation" style="background:var(--clr-green-muted)">
+            <div class="author-circle" style="width:40px;height:40px;font-size:0.82rem">EO</div>
+            <div>
+              <strong style="font-size:0.9rem">Mr. Emeka Okafor</strong>
+              <p style="font-size:0.8rem;color:var(--clr-muted)">Yes, the apartment is available from…</p>
+            </div>
+          </div>
+          <div class="conversation">
+            <div class="author-circle" style="width:40px;height:40px;font-size:0.82rem"></div>
+            <div>
+              <strong style="font-size:0.9rem" class="text-muted">Access Bank HR</strong>
+              <p style="font-size:0.8rem;color:var(--clr-muted)">Your application for the IT Support…</p>
+            </div>
+          </div>
+          <div class="conversation">
+            <div class="author-circle" style="width:40px;height:40px;font-size:0.82rem">UD</div>
+            <div>
+              <strong style="font-size:0.9rem">Usman D.</strong>
+              <p style="font-size:0.8rem;color:var(--clr-muted)">The hostel in Wuse is solid, bro. What's…</p>
+            </div>
+          </div>
+        </div>
+        <div class="msg-right" style="display:flex;flex-direction:column;border-left:1px solid var(--clr-border)">
+          <div style="padding:var(--sp-4);border-bottom:1px solid var(--clr-border);display:flex;align-items:center;gap:var(--sp-3)">
+            <div class="author-circle" style="width:36px;height:36px;font-size:0.78rem">EO</div>
+            <div><strong style="font-size:0.9rem">Mr. Emeka Okafor</strong><p style="font-size:0.8rem;color:var(--clr-muted)">Landlord · Self-Contained Flat, Surulere</p></div>
+          </div>
+          <div class="thread-area" style="flex:1;padding:var(--sp-4);min-height:300px;max-height:400px;overflow-y:auto">
+            <div class="chat-bubble inbound">Hello! I saw your listing on CorperLink. Is the flat still available in September?</div>
+            <div class="chat-bubble outbound">Yes, it is! The flat is available from now — September would be perfect. Are you a corps member?</div>
+            <div class="chat-bubble inbound">Yes, I got posted to Surulere. What's the security deposit and payment process?</div>
+            <div class="chat-bubble outbound">Great! The deposit is ₦50,000 (refundable at the end of your stay). We can do bank transfer — I'll share my account. The rent is ₦85,000 per year paid annually.</div>
+            <div class="chat-bubble inbound">Okay. Can I come and see the flat this weekend before making the payment?</div>
+          </div>
+          <div style="padding:var(--sp-3);border-top:1px solid var(--clr-border);display:flex;gap:var(--sp-2)">
+            <input type="text" placeholder="Type a message…" style="margin:0;flex:1" aria-label="Message input" />
+            <button class="btn btn-primary" onclick="showToast('Message sent!','success')" aria-label="Send message">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="tab-notifications" class="dash-tab">
+      <h2 style="margin-bottom:var(--sp-4)">Notifications</h2>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:var(--sp-3)">
+        <li style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--clr-card);border:1px solid rgba(229,62,62,0.2);border-left:4px solid var(--clr-danger);border-radius:var(--r-md)">
+          <div><strong>⚠️ New Scam Alert in your area</strong><div class="text-muted" style="font-size:0.85rem">Fake agents collecting deposits in Surulere. Read more.</div></div>
+          <button class="btn btn-ghost btn-sm">View</button>
+        </li>
+        <li style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md)">
+          <div><strong>📝 Your review was approved</strong><div class="text-muted" style="font-size:0.85rem">Review is now live and helping fellow corps members</div></div>
+          <button class="btn btn-ghost btn-sm">View Review</button>
+        </li>
+        <li style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md)">
+          <div><strong>🔔 New listing near your LGA</strong><div class="text-muted" style="font-size:0.85rem">3 new verified listings added in Surulere this week</div></div>
+          <button class="btn btn-ghost btn-sm">See All</button>
+        </li>
+        <li style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md)">
+          <div><strong>📷 New photos added</strong><div class="text-muted" style="font-size:0.85rem">Landlord updated photos for "Self-Contained Flat Near LASG Secretariat"</div></div>
+          <button class="btn btn-ghost btn-sm">View</button>
+        </li>
+        <li style="display:flex;align-items:center;justify-content:space-between;padding:var(--sp-4);background:var(--clr-card);border:1px solid var(--clr-border);border-radius:var(--r-md)">
+          <div><strong>💰 Budget alert</strong><div class="text-muted" style="font-size:0.85rem">3 housing listings under ₦70,000 in Surulere just listed</div></div>
+          <button class="btn btn-ghost btn-sm">See Listings</button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="tab-settings" class="dash-tab">
+      <h2 style="margin-bottom:var(--sp-4)">Settings</h2>
+
+      <div class="card" style="padding:var(--sp-5);margin-bottom:var(--sp-4)">
+        <h3 style="margin-bottom:var(--sp-3)">Profile Info</h3>
+        <div class="grid-2">
+          <div>
+            <label for="set-name">Full Name</label>
+            <input type="text" id="set-name" value="Chioma Okafor" />
+          </div>
+          <div>
+            <label for="set-email">Email</label>
+            <input type="email" id="set-email" value="chioma.okafor@unilag.edu.ng" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="set-phone">Phone Number</label>
+            <input type="tel" id="set-phone" value="+234 803 123 4567" />
+          </div>
+          <div>
+            <label for="set-institution">Institution</label>
+            <input type="text" id="set-institution" value="University of Lagos (UNILAG)" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label for="set-batch">Batchname</label>
+            <select id="set-batch">
+              <option>Batch A 2024</option>
+              <option selected>Batch B 2024</option>
+              <option>Batch A 2025</option>
+            </select>
+          </div>
+          <div>
+            <label for="set-state">State of Deployment</label>
+            <select id="set-state">
+              <option>Lagos State</option>
+              <option>Abuja FCT</option>
+              <option>Rivers State</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:var(--sp-5);margin-bottom:var(--sp-4)">
+        <h3 style="margin-bottom:var(--sp-3)">Notification Preferences</h3>
+        <div class="toggle-row">
+          <span>Email notifications</span>
+          <label style="display:inline-flex;gap:8px;align-items:center;margin:0">
+            <span class="text-muted" style="font-size:0.8rem">On</span>
+            <input type="checkbox" checked style="width:auto;margin:0" aria-label="Email notifications" />
+          </label>
+        </div>
+        <div class="toggle-row">
+          <span>SMS alerts for scam reports in your area</span>
+          <input type="checkbox" checked style="width:auto;margin:0" aria-label="SMS scam alerts" />
+        </div>
+        <div class="toggle-row">
+          <span>In-app notifications</span>
+          <input type="checkbox" checked style="width:auto;margin:0" aria-label="In-app notifications" />
+        </div>
+      </div>
+
+      <div class="card" style="padding:var(--sp-5);margin-bottom:var(--sp-4)">
+        <h3 style="margin-bottom:var(--sp-3)">Privacy</h3>
+        <div class="toggle-row">
+          <span>Show my profile to other corps members</span>
+          <input type="checkbox" style="width:auto;margin:0" aria-label="Show profile to others" />
+        </div>
+        <div class="toggle-row">
+          <span>Allow landlords to contact me directly</span>
+          <input type="checkbox" checked style="width:auto;margin:0" aria-label="Allow direct contact from landlords" />
+        </div>
+      </div>
+
+      <div style="display:flex;gap:var(--sp-3)">
+        <button class="btn btn-primary" onclick="showToast('Changes saved successfully!','success')">Save Changes</button>
+        <button class="btn btn-ghost" onclick="showToast('Changes discarded.','error')">Discard</button>
+      </div>
+
+      <div style="margin-top:var(--sp-6)">
+        <a href="#" onclick="showToast('Account deletion — confirm via email.','error')" style="color:var(--clr-danger);font-size:0.9rem">⚠ Delete My Account</a>
+      </div>
+    </div>
+
+  </div><!-- /dashboard-layout -->
+</div>
+
+<!-- =========== COMPARE MODAL =========== -->
+<div class="modal-overlay" id="compare-modal" role="dialog" aria-modal="true" aria-labelledby="compare-heading">
+  <div class="modal" style="max-width:800px">
+    <div class="modal-header">
+      <h3 id="compare-heading">Compare Saved Listings</h3>
+      <button class="modal-close" aria-label="Close compare modal">✕</button>
+    </div>
+    <p class="text-muted" style="margin-bottom:var(--sp-4);font-size:0.9rem">Select up to 3 listings to compare side by side. Add checkboxes on the Saved Listings page.</p>
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>Mini Flat — Ibadan</th>
+          <th>Self-Contained Flat — LASG</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="font-weight:600">Price / year</td><td>₦70,000</td><td>₦85,000</td></tr>
+        <tr><td style="font-weight:600">Rating</td><td>★★★★☆ 4.4</td><td>★★★★☆ 4.6</td></tr>
+        <tr><td style="font-weight:600">Amenities</td><td>Electricity, Water, WiFi, CCTV</td><td>Electricity, Water, WiFi, Security</td></tr>
+        <tr><td style="font-weight:600">Distance to nearest PPA</td><td>~2 km (UCH)</td><td>~1.2 km (LASG Secretariat)</td></tr>
+        <tr><td style="font-weight:600">Verified</td><td><span class="badge badge-verified">✓ Verified</span></td><td><span class="badge badge-verified">✓ Verified</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- =========== FOOTER =========== -->
+<footer class="footer" aria-label="Footer navigation">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" style="color:#fff">Corper<span style="color:var(--clr-green)">Link</span></a>
+        <p class="text-muted" style="font-size:0.9rem;margin-top:var(--sp-2)">Your NYSC year, navigated.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="listings.html?type=housing">Find Housing</a>
+        <a href="listings.html?type=ppa">Find PPA</a>
+        <a href="community.html">Community</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 CorperLink · Built for corps members, by corps members.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
